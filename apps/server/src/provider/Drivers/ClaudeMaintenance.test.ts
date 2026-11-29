@@ -412,8 +412,12 @@ it.layer(NodeServices.layer)("ClaudeMaintenance", (it) => {
               attachmentsDir: f.directory,
             },
             settings: {
-              get: Effect.succeed(DEFAULT_SERVER_SETTINGS),
-              withSnapshot: (use) => use(DEFAULT_SERVER_SETTINGS),
+              get: Effect.succeed({
+                ...DEFAULT_SERVER_SETTINGS,
+                enableProviderUpdateChecks: true,
+              }),
+              withSnapshot: (use) =>
+                use({ ...DEFAULT_SERVER_SETTINGS, enableProviderUpdateChecks: true }),
               changes: Stream.empty,
               subscribe: Effect.succeed(Stream.empty),
             },
